@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GITEX Dashboard
+
+A modern dashboard application built with Next.js 15, TypeScript, and Tailwind CSS.
+
+## Project Structure
+
+```
+.
+├── app/                    # Next.js app directory (App Router)
+│   ├── api/               # API routes
+│   ├── dashboard/         # Dashboard pages
+│   │   ├── analytics/     # Analytics dashboard
+│   │   ├── reports/       # Reports section
+│   │   ├── settings/      # User settings
+│   │   ├── layout.tsx     # Dashboard layout
+│   │   └── page.tsx       # Dashboard home page
+│   ├── login/             # Login page
+│   ├── signup/            # Signup page
+│   ├── profile/           # User profile page
+│   ├── layout.tsx         # Root layout
+│   ├── page.tsx           # Home page (redirects to dashboard)
+│   └── globals.css        # Global styles
+├── components/            # React components
+│   ├── auth/              # Authentication components
+│   ├── dashboard/         # Dashboard-specific components
+│   ├── layout/            # Layout components
+│   └── ui/                # Reusable UI components
+├── hooks/                 # Custom React hooks
+├── lib/                   # Utility libraries
+│   ├── constants/         # Application constants
+│   └── types/             # TypeScript types
+├── public/                # Static assets
+│   └── assets/            # Project assets
+├── services/              # Business logic and API services
+│   ├── api/               # API service layer
+│   └── auth/              # Authentication services
+├── utils/                 # Utility functions
+├── middleware.ts          # Next.js middleware
+├── next.config.ts         # Next.js configuration
+├── package.json           # Project dependencies
+├── postcss.config.mjs     # PostCSS configuration
+├── tailwind.config.ts     # Tailwind CSS configuration
+└── tsconfig.json          # TypeScript configuration
+```
+
+## Key Features
+
+- **Authentication**: Login and signup pages with protected routes
+- **Dashboard**: Main dashboard with overview cards
+- **Analytics**: Detailed analytics and insights
+- **Reports**: Report generation and management
+- **Settings**: User preferences and account settings
+- **Responsive Design**: Mobile-friendly layout
+- **Type Safety**: Full TypeScript support
+- **Modern Styling**: Tailwind CSS with component-based approach
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This project follows a component-based architecture with clear separation of concerns:
 
-## Learn More
+- **Pages** (`app/`) - Next.js pages using the App Router
+- **Components** (`components/`) - Reusable UI components
+- **Services** (`services/`) - Business logic and API interactions
+- **Hooks** (`hooks/`) - Custom React hooks
+- **Utilities** (`utils/`) - Helper functions
+- **Types** (`lib/types/`) - TypeScript type definitions
+- **Constants** (`lib/constants/`) - Application constants
 
-To learn more about Next.js, take a look at the following resources:
+## Authentication
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The application includes a complete authentication system with:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Login and signup pages
+- Protected routes middleware
+- Authentication context and hooks
+- API service for authentication
 
-## Deploy on Vercel
+## Styling
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The project uses Tailwind CSS for styling with a component-based approach:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Global styles in `app/globals.css`
+- Component-specific styles using Tailwind classes
+- Custom component classes defined in the `@layer` directive
+
+## API Routes
+
+API routes are defined in the `app/api/` directory:
+
+- `/api/auth` - Authentication endpoints
+- Additional endpoints can be added as needed
+
+## Deployment
+
+The application can be deployed to Vercel with zero configuration or to any Node.js hosting platform.
